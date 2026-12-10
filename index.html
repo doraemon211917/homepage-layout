@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bluewave - Home</title>
+
+  <!-- Icon library (Font Awesome). Needs an internet connection to load. -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Our own styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ 1. NAVIGATION BAR (fixed at the top) ============ -->
+  <header class="navbar">
+
+    <!-- Left: logo + search -->
+    <div class="nav-left">
+      <a href="#" class="logo" aria-label="Bluewave home">b</a>
+      <label class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" placeholder="Search Bluewave" />
+      </label>
+    </div>
+
+    <!-- Center: main page icons (one is "active") -->
+    <nav class="nav-center" aria-label="Main">
+      <a href="#" class="nav-item active" aria-label="Home"><i class="fa-solid fa-house"></i></a>
+      <a href="#" class="nav-item" aria-label="Video"><i class="fa-solid fa-circle-play"></i></a>
+      <a href="#" class="nav-item" aria-label="Groups"><i class="fa-solid fa-user-group"></i></a>
+      <a href="#" class="nav-item" aria-label="Marketplace"><i class="fa-solid fa-store"></i></a>
+      <a href="#" class="nav-item" aria-label="Games"><i class="fa-solid fa-gamepad"></i></a>
+    </nav>
+
+    <!-- Right: round icon buttons + profile picture -->
+    <div class="nav-right">
+      <button class="icon-btn" aria-label="Menu"><i class="fa-solid fa-grip"></i></button>
+      <button class="icon-btn" aria-label="Messages"><i class="fa-solid fa-message"></i></button>
+      <button class="icon-btn" aria-label="Notifications"><i class="fa-solid fa-bell"></i></button>
+      <span class="avatar avatar-sm av-1">AM</span>
+    </div>
+  </header>
+
+  <!-- ============ 2. MAIN LAYOUT (CSS Grid, 3 columns) ============ -->
+  <main class="layout">
+
+    <!-- ---------- LEFT SIDEBAR ---------- -->
+    <aside class="sidebar sidebar-left">
+      <ul class="menu-list">
+        <li><a href="#" class="menu-item">
+          <span class="avatar avatar-sm av-1">AM</span><span>Amara Mehta</span></a></li>
+        <li><a href="#" class="menu-item">
+          <i class="fa-solid fa-user-group icon-blue"></i><span>Friends</span></a></li>
+        <li><a href="#" class="menu-item">
+          <i class="fa-solid fa-clock-rotate-left icon-blue"></i><span>Memories</span></a></li>
+        <li><a href="#" class="menu-item">
+          <i class="fa-solid fa-bookmark icon-purple"></i><span>Saved</span></a></li>
+        <li><a href="#" class="menu-item">
+          <i class="fa-solid fa-people-group icon-blue"></i><span>Groups</span></a></li>
+        <li><a href="#" class="menu-item">
+          <i class="fa-solid fa-circle-play icon-red"></i><span>Video</span></a></li>
+        <li><a href="#" class="menu-item">
+          <i class="fa-solid fa-store icon-teal"></i><span>Marketplace</span></a></li>
+        <li><a href="#" class="menu-item">
+          <i class="fa-solid fa-calendar-days icon-red"></i><span>Events</span></a></li>
+
+        <!-- Extra items, hidden until "See More" is clicked (see script.js) -->
+        <li class="extra-item" hidden><a href="#" class="menu-item">
+          <i class="fa-solid fa-flag icon-orange"></i><span>Pages</span></a></li>
+        <li class="extra-item" hidden><a href="#" class="menu-item">
+          <i class="fa-solid fa-heart icon-red"></i><span>Fundraisers</span></a></li>
+        <li class="extra-item" hidden><a href="#" class="menu-item">
+          <i class="fa-solid fa-clock icon-blue"></i><span>Recent activity</span></a></li>
+
+        <li><button class="menu-item see-more" id="seeMoreBtn" type="button">
+          <span class="icon-circle"><i class="fa-solid fa-chevron-down"></i></span>
+          <span id="seeMoreText">See More</span></button></li>
+      </ul>
+    </aside>
+
+    <!-- ---------- CENTER FEED ---------- -->
+    <section class="feed">
+
+      <!-- A. Stories: a row that scrolls sideways -->
+      <div class="stories" aria-label="Stories">
+        <article class="story-card create-story">
+          <div class="create-story-top av-1"><span class="avatar-fill">AM</span></div>
+          <div class="create-story-bottom">
+            <span class="plus-circle"><i class="fa-solid fa-plus"></i></span>
+            <span class="story-name">Create story</span>
+          </div>
+        </article>
+
+        <article class="story-card story-1">
+          <span class="avatar avatar-sm av-2 ring">LO</span>
+          <span class="story-name">Luca Oliveira</span>
+        </article>
+        <article class="story-card story-2">
+          <span class="avatar avatar-sm av-3 ring">PN</span>
+          <span class="story-name">Priya Nair</span>
+        </article>
+        <article class="story-card story-3">
+          <span class="avatar avatar-sm av-4 ring">DK</span>
+          <span class="story-name">Daniel Kim</span>
+        </article>
+        <article class="story-card story-4">
+          <span class="avatar avatar-sm av-5 ring">SB</span>
+          <span class="story-name">Sofia Bianchi</span>
+        </article>
+        <article class="story-card story-5">
+          <span class="avatar avatar-sm av-6 ring">TA</span>
+          <span class="story-name">Tomás Alvarez</span>
+        </article>
+      </div>
+
+      <!-- B. Create Post card -->
+      <div class="card create-post">
+        <div class="create-post-top">
+          <span class="avatar av-1">AM</span>
+          <button class="post-input" type="button">What's on your mind?</button>
+        </div>
+        <hr class="divider" />
+        <div class="create-post-actions">
+          <button class="action-btn" type="button">
+            <i class="fa-solid fa-video" style="color:#F3425F"></i><span>Live video</span></button>
+          <button class="action-btn" type="button">
+            <i class="fa-solid fa-images" style="color:#45BD62"></i><span>Photo/video</span></button>
+          <button class="action-btn" type="button">
+            <i class="fa-solid fa-face-smile" style="color:#F7B928"></i><span>Feeling/activity</span></button>
+        </div>
+      </div>
+
+      <!-- C. Feed posts. Every post uses the same ".post" structure. -->
+
+      <!-- Post 1 -->
+      <article class="card post">
+        <header class="post-header">
+          <span class="avatar av-2">LO</span>
+          <div class="post-meta">
+            <strong class="post-author">Luca Oliveira</strong>
+            <span class="post-time">2 h · <i class="fa-solid fa-earth-americas"></i></span>
+          </div>
+          <button class="icon-btn" aria-label="More options"><i class="fa-solid fa-ellipsis"></i></button>
+        </header>
+        <p class="post-text">Sunrise hike done. The trail was empty, the air was cold, and the view made the 5 a.m. alarm worth it. Highly recommend starting the weekend this way.</p>
+        <div class="post-visual visual-sunrise"><i class="fa-solid fa-mountain-sun"></i></div>
+        <div class="post-stats">
+          <span><i class="fa-solid fa-thumbs-up stat-icon"></i> <span class="like-count" data-base="248">248</span></span>
+          <span>34 comments · 12 shares</span>
+        </div>
+        <footer class="post-actions">
+          <button class="action-btn like-btn" type="button"><i class="fa-regular fa-thumbs-up"></i><span>Like</span></button>
+          <button class="action-btn" type="button"><i class="fa-regular fa-comment"></i><span>Comment</span></button>
+          <button class="action-btn" type="button"><i class="fa-solid fa-share"></i><span>Share</span></button>
+        </footer>
+      </article>
+
+      <!-- Post 2 -->
+      <article class="card post">
+        <header class="post-header">
+          <span class="avatar av-3">PN</span>
+          <div class="post-meta">
+            <strong class="post-author">Priya Nair</strong>
+            <span class="post-time">5 h · <i class="fa-solid fa-user-group"></i></span>
+          </div>
+          <button class="icon-btn" aria-label="More options"><i class="fa-solid fa-ellipsis"></i></button>
+        </header>
+        <p class="post-text">Finally finished my first ceramics course! Wobbly bowls and all. Next up: a full dinner set for my sister's housewarming. Wish me luck.</p>
+        <div class="post-visual visual-clay"><i class="fa-solid fa-bowl-food"></i></div>
+        <div class="post-stats">
+          <span><i class="fa-solid fa-thumbs-up stat-icon"></i> <span class="like-count" data-base="531">531</span></span>
+          <span>76 comments · 21 shares</span>
+        </div>
+        <footer class="post-actions">
+          <button class="action-btn like-btn" type="button"><i class="fa-regular fa-thumbs-up"></i><span>Like</span></button>
+          <button class="action-btn" type="button"><i class="fa-regular fa-comment"></i><span>Comment</span></button>
+          <button class="action-btn" type="button"><i class="fa-solid fa-share"></i><span>Share</span></button>
+        </footer>
+      </article>
+
+      <!-- Post 3 -->
+      <article class="card post">
+        <header class="post-header">
+          <span class="avatar av-4">DK</span>
+          <div class="post-meta">
+            <strong class="post-author">Daniel Kim</strong>
+            <span class="post-time">Yesterday at 9:14 PM · <i class="fa-solid fa-earth-americas"></i></span>
+          </div>
+          <button class="icon-btn" aria-label="More options"><i class="fa-solid fa-ellipsis"></i></button>
+        </header>
+        <p class="post-text">Open question for the developers here: what is the one small habit that made you better at your job? Mine is writing down what I plan to do before I open the editor.</p>
+        <div class="post-visual visual-night"><i class="fa-solid fa-laptop-code"></i></div>
+        <div class="post-stats">
+          <span><i class="fa-solid fa-thumbs-up stat-icon"></i> <span class="like-count" data-base="97">97</span></span>
+          <span>112 comments · 8 shares</span>
+        </div>
+        <footer class="post-actions">
+          <button class="action-btn like-btn" type="button"><i class="fa-regular fa-thumbs-up"></i><span>Like</span></button>
+          <button class="action-btn" type="button"><i class="fa-regular fa-comment"></i><span>Comment</span></button>
+          <button class="action-btn" type="button"><i class="fa-solid fa-share"></i><span>Share</span></button>
+        </footer>
+      </article>
+    </section>
+
+    <!-- ---------- RIGHT SIDEBAR ---------- -->
+    <aside class="sidebar sidebar-right">
+
+      <!-- Two informational / sponsored-style cards -->
+      <div class="side-card">
+        <h3 class="side-title">Sponsored</h3>
+        <a href="#" class="ad">
+          <div class="ad-image visual-sunrise"><i class="fa-solid fa-tent"></i></div>
+          <div class="ad-text">
+            <strong>Trailhead Outfitters</strong>
+            <span>Lightweight gear for weekend trips</span>
+          </div>
+        </a>
+        <a href="#" class="ad">
+          <div class="ad-image visual-night"><i class="fa-solid fa-book-open"></i></div>
+          <div class="ad-text">
+            <strong>Pagewise Learning</strong>
+            <span>Short courses you can finish in a week</span>
+          </div>
+        </a>
+      </div>
+
+      <hr class="divider" />
+
+      <!-- Contacts -->
+      <div class="side-card">
+        <div class="side-header">
+          <h3 class="side-title">Contacts</h3>
+          <div class="side-header-icons">
+            <button class="icon-btn icon-btn-sm" aria-label="Search contacts"><i class="fa-solid fa-magnifying-glass"></i></button>
+            <button class="icon-btn icon-btn-sm" aria-label="Contact options"><i class="fa-solid fa-ellipsis"></i></button>
+          </div>
+        </div>
+        <ul class="menu-list">
+          <li><a href="#" class="menu-item"><span class="avatar-wrap"><span class="avatar avatar-sm av-2">LO</span><span class="online-dot"></span></span><span>Luca Oliveira</span></a></li>
+          <li><a href="#" class="menu-item"><span class="avatar-wrap"><span class="avatar avatar-sm av-3">PN</span><span class="online-dot"></span></span><span>Priya Nair</span></a></li>
+          <li><a href="#" class="menu-item"><span class="avatar-wrap"><span class="avatar avatar-sm av-4">DK</span><span class="online-dot"></span></span><span>Daniel Kim</span></a></li>
+          <li><a href="#" class="menu-item"><span class="avatar-wrap"><span class="avatar avatar-sm av-5">SB</span><span class="online-dot"></span></span><span>Sofia Bianchi</span></a></li>
+          <li><a href="#" class="menu-item"><span class="avatar-wrap"><span class="avatar avatar-sm av-6">TA</span><span class="online-dot"></span></span><span>Tomás Alvarez</span></a></li>
+          <li><a href="#" class="menu-item"><span class="avatar-wrap"><span class="avatar avatar-sm av-7">NK</span><span class="online-dot"></span></span><span>Nia Kamau</span></a></li>
+          <li><a href="#" class="menu-item"><span class="avatar-wrap"><span class="avatar avatar-sm av-8">HJ</span><span class="online-dot"></span></span><span>Hana Jensen</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

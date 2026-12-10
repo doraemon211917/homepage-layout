@@ -1,0 +1,472 @@
+/* =========================================================
+   style.css  -  Bluewave homepage layout
+   Sections:
+   1. Variables & reset     5. Left sidebar
+   2. Reusable pieces       6. Center feed
+   3. Navigation bar        7. Right sidebar
+   4. Main grid layout      8. Responsive (media queries)
+   ========================================================= */
+
+/* ---------- 1. VARIABLES & RESET ---------- */
+:root {
+  /* Colors from the brief */
+  --bg: #F0F2F5;
+  --card: #FFFFFF;
+  --blue: #1877F2;
+  --text: #1C1E21;
+  --text-2: #65676B;
+  --border: #E4E6EB;
+  --hover: #F2F2F2;
+  --blue-soft: #E7F3FF;
+
+  /* Spacing scale: 4, 8, 12, 16, 24, 32 */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+
+  /* Border radius and shadow */
+  --radius: 8px;
+  --radius-lg: 12px;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  --shadow-nav: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+  --nav-height: 60px;
+}
+
+/* box-sizing: border-box means padding and border are counted
+   INSIDE an element's width, which makes sizes easier to predict. */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.35;
+}
+
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+button { font: inherit; color: inherit; border: none; background: none; cursor: pointer; }
+input { font: inherit; border: none; outline: none; background: none; }
+[hidden] { display: none !important; }
+
+/* Visible keyboard focus */
+a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* ---------- 2. REUSABLE PIECES ---------- */
+
+/* White rounded box used for posts, create-post, side cards */
+.card {
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+}
+
+/* Round icon button (nav, post menu, contacts header) */
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;       /* centers the icon vertically */
+  justify-content: center;   /* centers the icon horizontally */
+  background: var(--border);
+  color: var(--text);
+  font-size: 16px;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+.icon-btn:hover { background: #D8DADF; }
+.icon-btn-sm { width: 32px; height: 32px; background: none; color: var(--text-2); font-size: 14px; }
+.icon-btn-sm:hover { background: var(--hover); }
+
+/* Avatars: a circle with initials (no image files needed).
+   If you use a real <img>, object-fit: cover keeps it from stretching. */
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 14px;
+  font-weight: bold;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.avatar-sm { width: 36px; height: 36px; font-size: 13px; }
+img.avatar { object-fit: cover; }
+
+/* Eight gradient colors for avatars */
+.av-1 { background: linear-gradient(135deg, #1877F2, #5BA3FF); }
+.av-2 { background: linear-gradient(135deg, #F7774B, #F9B24E); }
+.av-3 { background: linear-gradient(135deg, #A33BC2, #E070D6); }
+.av-4 { background: linear-gradient(135deg, #1AA37A, #5ED6A8); }
+.av-5 { background: linear-gradient(135deg, #E0356B, #FF7B9C); }
+.av-6 { background: linear-gradient(135deg, #3B5BDB, #7C9BFF); }
+.av-7 { background: linear-gradient(135deg, #0B8FA3, #55D0E0); }
+.av-8 { background: linear-gradient(135deg, #7A5C3E, #C09870); }
+
+/* Avatar with a green online dot (used in Contacts) */
+.avatar-wrap { position: relative; display: flex; flex-shrink: 0; }
+.online-dot {
+  position: absolute;        /* small dot pinned to the avatar corner */
+  right: 0;
+  bottom: 0;
+  width: 11px;
+  height: 11px;
+  background: #31A24C;
+  border: 2px solid var(--card);
+  border-radius: 50%;
+}
+
+/* Colorful "picture" backgrounds made only with CSS gradients */
+.visual-sunrise { background: linear-gradient(180deg, #2B3A67 0%, #E8735A 60%, #F9C74F 100%); }
+.visual-clay    { background: linear-gradient(135deg, #C8856B, #EBC9A8); }
+.visual-night   { background: linear-gradient(135deg, #1B1F3B, #3F51B5); }
+
+/* ---------- 3. NAVIGATION BAR ---------- */
+.navbar {
+  position: fixed;           /* stays on screen while the page scrolls */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--nav-height);
+  z-index: 100;              /* sits above everything else */
+  background: var(--card);
+  box-shadow: var(--shadow-nav);
+  display: flex;             /* left / center / right in one row */
+  align-items: center;       /* vertical centering */
+  justify-content: space-between;
+  padding: 0 var(--s4);
+}
+
+.nav-left { flex: 1; display: flex; align-items: center; gap: var(--s2); min-width: 0; }
+.nav-right { flex: 1; display: flex; align-items: center; justify-content: flex-end; gap: var(--s2); }
+
+.logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  font-size: 26px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  height: 40px;
+  padding: 0 var(--s3);
+  background: var(--bg);
+  border-radius: 20px;
+  color: var(--text-2);
+  min-width: 0;
+}
+.search-box input { width: 190px; min-width: 0; color: var(--text); }
+.search-box input::placeholder { color: var(--text-2); }
+
+.nav-center { flex: 0 1 680px; display: flex; justify-content: space-between; gap: var(--s1); height: 100%; }
+.nav-item {
+  flex: 1;                   /* every icon gets equal width */
+  max-width: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-2);
+  font-size: 22px;
+  border-bottom: 3px solid transparent;
+  border-radius: var(--radius);
+  transition: background 0.2s, color 0.2s;
+}
+.nav-item:hover { background: var(--hover); }
+.nav-item.active { color: var(--blue); border-bottom-color: var(--blue); border-radius: 0; }
+.nav-item.active:hover { background: none; }
+
+/* ---------- 4. MAIN GRID LAYOUT ---------- */
+.layout {
+  max-width: 1500px;
+  margin: 0 auto;            /* centers the layout horizontally */
+  padding: calc(var(--nav-height) + var(--s4)) var(--s4) var(--s6);  /* space under the fixed nav */
+  display: grid;
+  grid-template-columns: 280px minmax(0, 680px) 300px;  /* left | center | right */
+  justify-content: center;
+  gap: 20px;
+  align-items: start;        /* columns keep their own height (needed for sticky) */
+}
+
+/* Sidebars stick below the navbar while the feed scrolls */
+.sidebar {
+  position: sticky;
+  top: calc(var(--nav-height) + var(--s4));
+  max-height: calc(100vh - var(--nav-height) - var(--s4));
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+/* ---------- 5. LEFT SIDEBAR (and contact list rows) ---------- */
+.menu-list { display: flex; flex-direction: column; gap: var(--s1); }
+
+.menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s2);
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-weight: 500;
+  text-align: left;
+  transition: background 0.2s;
+}
+.menu-item:hover { background: rgba(0, 0, 0, 0.06); }
+.menu-item > i { width: 36px; font-size: 24px; text-align: center; flex-shrink: 0; }
+
+/* Icon colors */
+.icon-blue   { color: var(--blue); }
+.icon-purple { color: #8A4BE0; }
+.icon-red    { color: #F3425F; }
+.icon-teal   { color: #1AA3C2; }
+.icon-orange { color: #F7933A; }
+
+.icon-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+/* ---------- 6. CENTER FEED ---------- */
+.feed { display: flex; flex-direction: column; gap: var(--s4); min-width: 0; }
+
+/* A. Stories */
+.stories {
+  display: flex;
+  gap: var(--s2);
+  overflow-x: auto;          /* scroll sideways inside this box only */
+  padding-bottom: var(--s1);
+  scrollbar-width: thin;
+}
+.story-card {
+  width: 112px;
+  height: 200px;
+  flex-shrink: 0;            /* cards never get squeezed */
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;  /* avatar at top, name at bottom */
+  padding: var(--s3);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.story-card:hover { transform: translateY(-2px); }
+.story-name { font-size: 13px; font-weight: bold; }
+
+/* Two backgrounds stacked: a dark gradient overlay on top of a color gradient */
+.story-1 { background: linear-gradient(to bottom, rgba(0,0,0,.25), transparent 40%, rgba(0,0,0,.65)), linear-gradient(160deg, #F7774B, #A33BC2); }
+.story-2 { background: linear-gradient(to bottom, rgba(0,0,0,.25), transparent 40%, rgba(0,0,0,.65)), linear-gradient(160deg, #1AA37A, #1877F2); }
+.story-3 { background: linear-gradient(to bottom, rgba(0,0,0,.25), transparent 40%, rgba(0,0,0,.65)), linear-gradient(160deg, #3B5BDB, #E0356B); }
+.story-4 { background: linear-gradient(to bottom, rgba(0,0,0,.25), transparent 40%, rgba(0,0,0,.65)), linear-gradient(160deg, #F9B24E, #E0356B); }
+.story-5 { background: linear-gradient(to bottom, rgba(0,0,0,.25), transparent 40%, rgba(0,0,0,.65)), linear-gradient(160deg, #0B8FA3, #3F51B5); }
+
+.ring { border: 3px solid var(--blue); box-shadow: 0 0 0 2px #fff; }
+
+/* "Create story" card: top color area + white bottom area */
+.create-story { padding: 0; background: var(--card); color: var(--text); }
+.create-story-top { flex: 1; display: flex; align-items: center; justify-content: center; }
+.avatar-fill { font-size: 36px; font-weight: bold; color: #fff; }
+.create-story-bottom {
+  height: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--s1);
+  padding-bottom: var(--s3);
+}
+.plus-circle {
+  width: 36px;
+  height: 36px;
+  margin-top: -30px;         /* pulls the circle up over the color area */
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  border: 4px solid var(--card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+/* B. Create post */
+.create-post { padding: var(--s3) var(--s4) var(--s2); }
+.create-post-top { display: flex; align-items: center; gap: var(--s2); padding-bottom: var(--s3); }
+.post-input {
+  flex: 1;                   /* takes all remaining width */
+  height: 40px;
+  padding: 0 var(--s4);
+  border-radius: 20px;
+  background: var(--bg);
+  color: var(--text-2);
+  font-size: 16px;
+  text-align: left;
+  transition: background 0.2s;
+}
+.post-input:hover { background: #E4E6E9; }
+.create-post-actions { display: flex; padding-top: var(--s2); }
+
+/* Shared button style for Live video / Like / Comment / Share */
+.action-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  padding: var(--s2);
+  border-radius: var(--radius);
+  color: var(--text-2);
+  font-size: 15px;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+.action-btn:hover { background: var(--hover); }
+.action-btn i { font-size: 20px; }
+.action-btn span { white-space: nowrap; }
+.like-btn.liked { color: var(--blue); }
+
+/* C. Posts */
+.post { padding-top: var(--s3); overflow: hidden; }
+.post-header { display: flex; align-items: center; gap: var(--s2); padding: 0 var(--s4); }
+.post-meta { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.post-author { font-size: 15px; }
+.post-time { font-size: 13px; color: var(--text-2); }
+.post-text { padding: var(--s3) var(--s4); font-size: 15px; line-height: 1.4; }
+
+.post-visual {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 72px;
+  color: rgba(255, 255, 255, 0.85);
+}
+.post-visual img { width: 100%; height: 100%; object-fit: cover; }
+
+.post-stats {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--s3) var(--s4);
+  font-size: 14px;
+  color: var(--text-2);
+}
+.stat-icon {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  font-size: 9px;
+  align-items: center;
+  justify-content: center;
+}
+.post-actions {
+  display: flex;
+  margin: 0 var(--s4);
+  padding: var(--s1) 0;
+  border-top: 1px solid var(--border);
+}
+.post-actions { margin-bottom: var(--s1); }
+
+/* ---------- 7. RIGHT SIDEBAR ---------- */
+.side-card { padding: 0 var(--s2); }
+.side-title { font-size: 17px; font-weight: bold; color: var(--text-2); padding: 0 var(--s2) var(--s2); }
+.sidebar-right .divider { margin: var(--s3) var(--s2); width: calc(100% - 16px); }
+.side-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: var(--s1); }
+.side-header .side-title { padding-bottom: 0; }
+.side-header-icons { display: flex; gap: var(--s1); }
+
+.ad {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s2);
+  border-radius: var(--radius);
+  transition: background 0.2s;
+}
+.ad:hover { background: rgba(0, 0, 0, 0.06); }
+.ad-image {
+  width: 110px;
+  height: 110px;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 32px;
+  flex-shrink: 0;
+}
+.ad-text { display: flex; flex-direction: column; gap: var(--s1); font-size: 14px; min-width: 0; }
+.ad-text span { color: var(--text-2); font-size: 13px; }
+
+/* ---------- 8. RESPONSIVE ---------- */
+
+/* Tablet: 768px - 1199px  ->  hide right sidebar, two columns */
+@media (max-width: 1199px) {
+  .sidebar-right { display: none; }
+  .layout { grid-template-columns: 240px minmax(0, 680px); }
+  .nav-center { flex-basis: 340px; }
+  .nav-right { gap: var(--s1); }
+  .search-box { flex: 1; }
+  .search-box input { width: 100%; }
+}
+
+/* Mobile: below 768px  ->  one column, compact navigation */
+@media (max-width: 767px) {
+  .sidebar-left { display: none; }
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    padding: calc(var(--nav-height) + var(--s2)) var(--s2) var(--s4);
+    gap: var(--s2);
+  }
+  .navbar { padding: 0 var(--s2); gap: var(--s1); }
+  .search-box { display: none; }
+  .nav-left { flex: 0 0 auto; }
+  .nav-center { flex: 1; }
+  .nav-item { font-size: 20px; }
+  .nav-right { flex: 0 0 auto; }
+  .nav-right .icon-btn { display: none; }   /* keep only the profile picture */
+  .card { border-radius: var(--radius); }
+  .action-btn { gap: var(--s1); font-size: 13px; padding: var(--s2) var(--s1); }
+  .action-btn i { font-size: 18px; }
+  .post-visual { font-size: 56px; }
+}
